@@ -3,6 +3,7 @@ variable "db_user" {
   type        = string
 }
 variable "db_pass" {
+  sensitive   = true
   description = "The password for google_sql_database"
   type        = string
 }
@@ -37,4 +38,3 @@ resource "google_sql_user" "users" {
   instance = google_sql_database_instance.instance.name
   password = var.db_pass
 }
-
